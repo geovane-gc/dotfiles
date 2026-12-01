@@ -9,7 +9,6 @@ LINKS=(
   .zshrc .zprofile .zshenv .profile .bashrc .fzf.zsh .fzf.bash .gitconfig
   .config/git/ignore
   .config/ghostty/config
-  .config/karabiner/karabiner.json
 )
 
 link() {
@@ -27,7 +26,12 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 brew bundle --file="$DOTFILES/Brewfile"
 
-# 2. Oh My Zsh, its custom plugins and the Dracula theme
+# 2. Rust (rustup). The dotfiles already source ~/.cargo/env, so the installer leaves them alone.
+if ! command -v rustup >/dev/null 2>&1 && [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+fi
+
+# 3. Oh My Zsh, its custom plugins and the Dracula theme
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
   RUNZSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 fi
@@ -37,7 +41,7 @@ while read -r path url; do
 done < "$DOTFILES/oh-my-zsh/custom-repos.txt"
 ln -sfn "$ZSH_CUSTOM/themes/dracula/dracula.zsh-theme" "$ZSH_CUSTOM/themes/dracula.zsh-theme"
 
-# 3. Dotfiles
+# 4. Dotfiles
 for f in "${LINKS[@]}"; do link "$f"; done
 
 echo

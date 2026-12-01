@@ -59,8 +59,8 @@ export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
 # Editor
 # ============================================================
 
-export EDITOR="nvim"
-export VISUAL="nvim"
+export EDITOR="code -w"
+export VISUAL="code -w"
 
 
 # ============================================================
