@@ -10,7 +10,6 @@ LINKS=(
   .config/git/ignore
   .config/ghostty/config
   .config/karabiner/karabiner.json
-  .config/opencode/opencode.json .config/opencode/tui.json .config/opencode/package.json
 )
 
 link() {
@@ -26,7 +25,6 @@ if ! command -v brew >/dev/null 2>&1; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
-brew bundle --file="$DOTFILES/Brewfile.apps"
 brew bundle --file="$DOTFILES/Brewfile"
 
 # 2. Oh My Zsh, its custom plugins and the Dracula theme

@@ -1,6 +1,6 @@
 # dotfiles
 
-My macOS setup: Zsh on Oh My Zsh, Git, Ghostty, Orca, Karabiner, opencode, and the Homebrew packages and apps I use.
+My macOS setup: Zsh on Oh My Zsh, Git, Ghostty, Orca, Karabiner, and the Homebrew packages I use.
 VS Code settings live in [`my-vscode-settings`](https://github.com/geovane-gc/my-vscode-settings), and Claude Code
 in [`dotclaude`](https://github.com/geovane-gc/dotclaude).
 
@@ -16,7 +16,7 @@ git clone https://github.com/geovane-gc/dotfiles.git ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
-`install.sh` installs Homebrew, then `Brewfile.apps` and `Brewfile`, then Oh My Zsh with the custom plugins and theme
+`install.sh` installs Homebrew and the `Brewfile`, then Oh My Zsh with the custom plugins and theme
 in `oh-my-zsh/custom-repos.txt`, and finally links every dotfile below into `$HOME` (an existing file is kept as
 `<file>.bak`). It is safe to re-run.
 
@@ -31,12 +31,9 @@ Files are stored at their path relative to `$HOME`.
 | `.gitconfig`, `.config/git/ignore` | Git identity, `gh` as credential helper, `main` as default branch, global ignore |
 | `.config/ghostty/config` | Ghostty: theme Tomorrow Night Bright, JetBrainsMono Nerd Font 14, tabs titlebar, option as alt |
 | `.config/karabiner/karabiner.json` | Karabiner: left Control → left Command on the external keyboard |
-| `.config/opencode/` | opencode with the OmniRoute provider (key read from `OMNIROUTE_API_KEY`) |
 | `oh-my-zsh/custom-repos.txt` | Custom plugins and theme cloned into `~/.oh-my-zsh/custom` |
 | `orca/settings.json`, `orca/plugins.lock.json` | Orca preferences and installed theme plugins |
 | `Brewfile` | `brew bundle dump`: taps, formulae, casks, VS Code extensions, global npm packages |
-| `Brewfile.apps` | Apps that were installed by hand, as casks |
-| `macos/applications.txt` | Everything that was in `/Applications` |
 
 ## Manual steps
 
