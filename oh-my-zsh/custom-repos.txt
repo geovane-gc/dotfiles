@@ -1,0 +1,3 @@
+plugins/zsh-autosuggestions https://github.com/zsh-users/zsh-autosuggestions
+plugins/zsh-syntax-highlighting https://github.com/zsh-users/zsh-syntax-highlighting
+themes/dracula https://github.com/dracula/zsh.git

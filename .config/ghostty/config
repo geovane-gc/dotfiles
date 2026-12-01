@@ -1,0 +1,17 @@
+theme = Tomorrow Night Bright
+
+font-family = JetBrainsMono Nerd Font
+font-size = 14
+
+window-padding-x = 12
+window-padding-y = 10
+
+cursor-style = block
+cursor-style-blink = true
+
+shell-integration = zsh
+
+macos-titlebar-style = tabs
+macos-option-as-alt = true
+
+confirm-close-surface = false

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "plugins": {
+    "stablyai.orca-github-vscode-theme": {
+      "pluginKey": "stablyai.orca-github-vscode-theme",
+      "version": "1.0.0",
+      "source": {
+        "kind": "bundled",
+        "bundleId": "stablyai.orca-github-vscode-theme"
+      },
+      "resolvedCommit": null,
+      "contentHash": "7e17af8557dd0163ee0bc74aca3a6eb227f00bdd4b2ca04a68d78d891a24afb3",
+      "installedAt": 1793677569458,
+      "capabilityHash": "sha256-T1PNoYwrqgwDVLtfmj7L5e0Sq02OEbqHPC8RFhICuUU="
+    },
+    "stablyai.orca-vscode-default-themes": {
+      "pluginKey": "stablyai.orca-vscode-default-themes",
+      "version": "1.0.0",
+      "source": {
+        "kind": "bundled",
+        "bundleId": "stablyai.orca-vscode-default-themes"
+      },
+      "resolvedCommit": null,
+      "contentHash": "ce11b29f4c21bedeaa3613e7ce9c4a6863f800e6945754ad1e36d04e24991139",
+      "installedAt": 1793677569519,
+      "capabilityHash": "sha256-T1PNoYwrqgwDVLtfmj7L5e0Sq02OEbqHPC8RFhICuUU="
+    },
+    "stablyai.orca-dusk-ember": {
+      "pluginKey": "stablyai.orca-dusk-ember",
+      "version": "1.1.0",
+      "source": {
+        "kind": "marketplace",
+        "marketplace": {
+          "url": "https://github.com/stablyai/orca-plugins.git",
+          "ref": "main",
+          "resolvedCommit": "4589eb93e28d8a4e4fdd3a77670297da804e7abe"
+        },
+        "plugin": {
+          "url": "https://github.com/stablyai/orca-plugins.git",
+          "ref": "main",
+          "path": "plugins/dusk-ember"
+        }
+      },
+      "resolvedCommit": "07590d2c7bdc8c6c9299123106b9e0525656a411",
+      "contentHash": "685d75485ea3df4227dfea89b658c12be723792b298147da24981df8154c98ae",
+      "installedAt": 1794408861924,
+      "capabilityHash": "sha256-T1PNoYwrqgwDVLtfmj7L5e0Sq02OEbqHPC8RFhICuUU="
+    }
+  }
+}

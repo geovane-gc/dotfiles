@@ -1,49 +1,47 @@
 # dotfiles
 
-A minimal set of shell and Git dotfiles: a `.zshrc` built on Oh My Zsh with pnpm and Git aliases, and a small `.gitconfig`.
-
-## About
-
-These are the personal dotfiles I used to bootstrap a terminal on a new machine. The repo keeps the two files I copy
-by hand: the Zsh config and the global Git config. There is no install script: an earlier `config.sh` (Homebrew,
-Zsh and Oh My Zsh install) was added and later deleted, so it is only in the Git history.
+My macOS setup: Zsh on Oh My Zsh, Git, Ghostty, Orca, and the Homebrew packages I use.
+VS Code settings live in [`my-vscode-settings`](https://github.com/geovane-gc/my-vscode-settings), and Claude Code
+in [`dotclaude`](https://github.com/geovane-gc/dotclaude).
 
 ## Status
 
-**Outdated** — last change in August 2024, and it covers only Zsh and Git.
+**Current** — snapshot of 2026-12-01, taken before formatting the machine.
 
-- [x] `.zshrc`: Oh My Zsh, theme, plugins, editor and aliases
-- [x] `.gitconfig`: user name/email and `main` as the default branch
-- [ ] Install/bootstrap script (`config.sh` was deleted)
-- [ ] Other tools (Homebrew bundle, terminal, editor, SSH, etc.)
+## Restore on a new Mac
+
+```sh
+xcode-select --install
+git clone https://github.com/geovane-gc/dotfiles.git ~/dotfiles
+~/dotfiles/install.sh
+```
+
+`install.sh` installs Homebrew and the `Brewfile`, then Rust through rustup (`.zshenv`, `.profile` and `.bashrc`
+source `~/.cargo/env`, which fails until rustup is installed), then Oh My Zsh with the custom plugins and theme
+in `oh-my-zsh/custom-repos.txt`, and finally links every dotfile below into `$HOME` (an existing file is kept as
+`<file>.bak`). It is safe to re-run.
 
 ## What's inside
 
-| File | What it configures |
+Files are stored at their path relative to `$HOME`.
+
+| Path | What it configures |
 |---|---|
-| `.zshrc` | Oh My Zsh from `~/.oh-my-zsh`, theme `robbyrussell`, `CASE_SENSITIVE="true"`, the `git` plugin, `EDITOR='code -w'` and the aliases below |
-| `.gitconfig` | `[user]` name and email, and `init.defaultBranch = main` |
+| `.zshrc` | Oh My Zsh (theme `dracula`; plugins git, zsh-autosuggestions, history-substring-search, fzf, zoxide, docker, terraform, aws, gh, brew, sudo, zsh-syntax-highlighting), history, aliases, `mkcd`/`extract` |
+| `.zprofile`, `.zshenv`, `.profile`, `.bashrc`, `.fzf.zsh`, `.fzf.bash` | Homebrew env, Solana, Foundry and Cargo on `PATH`, `AGENT_HOME`, fzf |
+| `.gitconfig`, `.config/git/ignore` | Git identity, `gh` as credential helper, `main` as default branch, global ignore |
+| `.config/ghostty/config` | Ghostty: theme Tomorrow Night Bright, JetBrainsMono Nerd Font 14, tabs titlebar, option as alt |
+| `oh-my-zsh/custom-repos.txt` | Custom plugins and theme cloned into `~/.oh-my-zsh/custom` |
+| `orca/settings.json`, `orca/plugins.lock.json` | Orca preferences and installed theme plugins |
+| `Brewfile` | `brew bundle dump`: taps, formulae, casks, VS Code extensions, global npm packages |
 
-Aliases in `.zshrc`:
+## Manual steps
 
-| Alias | Command |
-|---|---|
-| `l`, `ll` | `ls`, `ls -al` |
-| `o` | `open .` (macOS Finder) |
-| `p`, `pi`, `pa`, `pd`, `pb`, `pr`, `psd` | `pnpm`, `pnpm install`, `pnpm add`, `pnpm dev`, `pnpm build`, `pnpm run`, `pnpm start:dev` |
-| `gi`, `gro` | `git init`, `git remote add origin` |
-| `ga`, `gaa`, `gcm` | `git add`, `git add .`, `git commit -m` |
-| `gpsh`, `gpsho`, `gss` | `git push`, `git push -u origin`, `git status -s` |
-
-## Install
-
-Prerequisites: [Zsh](https://www.zsh.org/), [Oh My Zsh](https://ohmyz.sh/) installed in `~/.oh-my-zsh`, and, for the
-aliases, `pnpm`, `git` and the VS Code `code` command.
-
-```sh
-git clone https://github.com/geovane-gc/dotfiles.git ~/dotfiles
-cp ~/dotfiles/.zshrc ~/.zshrc
-cp ~/dotfiles/.gitconfig ~/.gitconfig
-```
-
-Edit the name and email in `~/.gitconfig` before you commit, then open a new shell or run `source ~/.zshrc`.
+- **Orca**: settings live inside `~/Library/Application Support/orca/profiles/local-default/orca-data.json`, which also
+  holds workspace state, so they are not linked. With Orca closed, merge them back:
+  `jq --slurpfile s ~/dotfiles/orca/settings.json '.settings = $s[0]' orca-data.json > tmp && mv tmp orca-data.json`,
+  or set them in Orca's settings screen. Reinstall the `stablyai.orca-dusk-ember` plugin from the marketplace.
+- **VS Code**: copy `settings.json` and `keybindings.json` from `my-vscode-settings` into
+  `~/Library/Application Support/Code/User/`. Extensions come with the `Brewfile`.
+- **Not in Git on purpose**: SSH keys (`~/.ssh`), AWS/GCloud/Kube credentials, the Okta/Mongo setup and every token.
+  Restore those from 1Password.
