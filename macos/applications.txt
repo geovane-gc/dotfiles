@@ -1,0 +1,29 @@
+(null).app
+1Password.app
+Brave Browser.app
+Claude.app
+Cloudflare WARP.app
+Docker.app
+Falcon.app
+FluidVoice.app
+GarageBand.app
+Ghostty.app
+Google Chrome.app
+iMovie.app
+IntelliJ IDEA.app
+Karabiner-Elements.app
+Keynote.app
+Linear.app
+MongoDB Compass.app
+Notion.app
+Numbers.app
+Okta Verify.app
+Orca.app
+Pages.app
+Postman.app
+Safari.app
+Slack.app
+Sublime Text.app
+Utilities
+Visual Studio Code.app
+Vorssaint.app
